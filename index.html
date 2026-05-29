@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nigerian Money Market Funds — Diaspora Investor Deep Dive 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img, svg { display: block; max-width: 100%; }
+    button { font: inherit; cursor: pointer; border: none; }
+    a { color: inherit; text-decoration: none; }
+
+    :root {
+      --font-display: 'Archivo', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --bg: #070D1A;
+      --surface: #0D1828;
+      --surface-2: #152035;
+      --surface-3: #1C2D45;
+      --green: #00873D;
+      --green-mid: #00A84F;
+      --green-light: #00C661;
+      --green-soft: rgba(0,135,61,0.15);
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-soft: rgba(201,168,76,0.15);
+      --blue: #2D7DD2;
+      --blue-soft: rgba(45,125,210,0.15);
+      --red: #E05252;
+      --red-soft: rgba(224,82,82,0.12);
+      --white: #FFFFFF;
+      --text: #E8F0F7;
+      --text-muted: #7A9AB8;
+      --text-subtle: #4A6A8A;
+      --border: #1E3554;
+      --border-light: #253D5F;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #050B14;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 0 64px;
+    }
+
+    .canvas {
+      width: 1200px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    }
+
+    /* Entrance animations */
+    .section { opacity: 0; transform: translateY(14px); transition: opacity 650ms ease, transform 650ms ease; }
+    .section.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .section { opacity: 1; transform: none; transition: none; } }
+
+    /* Hover lift */
+    .fund-card, .prot-card, .step-card, .platform-row { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+    .fund-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .prot-card:hover { border-color: var(--green) !important; transform: translateY(-2px); }
+    .platform-row:hover { background: var(--surface-3) !important; }
+
+    /* Tooltips */
+    .tip { position: relative; cursor: help; border-bottom: 1px dashed var(--gold); text-decoration: none; display: inline; }
+    .tip .tipbox {
+      position: absolute; bottom: calc(100% + 10px); left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #0D1828; color: var(--text); border: 1px solid var(--border-light);
+      font-family: var(--font-sans); font-size: 12px; font-weight: 400; line-height: 1.5;
+      padding: 10px 14px; border-radius: 6px; width: max-content; max-width: 230px;
+      opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      white-space: normal; text-transform: none; letter-spacing: 0; font-style: normal;
+    }
+    .tip .tipbox::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--border-light); }
+    .tip:hover .tipbox, .tip:focus-visible .tipbox { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .tip.tip-left .tipbox { left: auto; right: 0; transform: translateX(0) translateY(4px); }
+    .tip.tip-left:hover .tipbox, .tip.tip-left:focus-visible .tipbox { transform: translateX(0) translateY(0); }
+    .tip.tip-left .tipbox::after { left: auto; right: 16px; transform: none; }
+
+    /* Section chrome */
+    .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .section-title { font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: -0.02em; color: var(--white); margin-bottom: 6px; line-height: 1.1; }
+    .section-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 32px; line-height: 1.5; }
+
+    /* Filter chips */
+    .filter-chips { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .chip { padding: 7px 16px; border: 1px solid var(--border-light); background: var(--surface-2); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: all 180ms ease; }
+    .chip.active, .chip:hover { background: var(--green); border-color: var(--green); color: var(--white); }
+
+    /* Data disclaimer */
+    .data-note { display: flex; align-items: center; gap: 8px; background: var(--gold-soft); border: 1px solid rgba(201,168,76,0.3); border-radius: 4px; padding: 10px 16px; margin-bottom: 24px; font-size: 11px; color: var(--text-muted); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 64px 64px 52px;
+      background: linear-gradient(140deg, #070D1A 0%, #0A1628 55%, #081A0F 100%);
+      border-bottom: 2px solid var(--green);
+      position: relative; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(0,135,61,0.13) 0%, transparent 65%); pointer-events: none; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .series-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border-light); padding: 4px 12px; border-radius: 2px; }
+    .ep-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-mid); background: var(--green-soft); border: 1px solid var(--green); padding: 4px 12px; border-radius: 2px; display: flex; align-items: center; gap: 6px; }
+    .ep-tag::before { content: ''; width: 6px; height: 6px; background: var(--green-mid); border-radius: 50%; animation: pulse-dot 2.2s ease-in-out infinite; }
+    @keyframes pulse-dot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.65); } }
+
+    .hero-headline { font-family: var(--font-display); font-weight: 900; font-size: 52px; line-height: 0.98; letter-spacing: -0.035em; color: var(--white); margin-bottom: 18px; }
+    .hero-headline .g { color: var(--green-light); }
+    .hero-headline .au { color: var(--gold); }
+    .hero-sub { font-size: 15px; line-height: 1.65; color: var(--text-muted); max-width: 680px; margin-bottom: 40px; }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .hstat { background: var(--surface); padding: 18px 22px; }
+    .hstat-val { font-family: var(--font-display); font-weight: 900; font-size: 34px; letter-spacing: -0.035em; color: var(--white); display: block; line-height: 1; }
+    .hstat-val .u { font-size: 18px; color: var(--gold); }
+    .hstat-lbl { font-size: 10px; color: var(--text-muted); margin-top: 5px; font-weight: 500; letter-spacing: 0.02em; }
+    .hstat-src { font-size: 9px; color: var(--text-subtle); margin-top: 3px; }
+
+    /* ── HOW FUNDS WORK ── */
+    .how-works { padding: 52px 64px; border-bottom: 1px solid var(--border); }
+    .flow-diagram { display: grid; grid-template-columns: repeat(5,1fr) ; align-items: center; gap: 0; margin-top: 28px; }
+    .flow-step { text-align: center; padding: 0 8px; }
+    .flow-icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+    .flow-label { font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--white); margin-bottom: 4px; }
+    .flow-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+    .flow-arrow { font-size: 24px; color: var(--border-light); text-align: center; }
+
+    /* ── PROTECTION SECTION ── */
+    .protection { padding: 52px 64px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .trust-headline { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+    .trust-icon { width: 44px; height: 44px; background: var(--green-soft); border: 1px solid var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; animation: shield-pulse 3s ease-in-out infinite; }
+    @keyframes shield-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(0,135,61,0.4); } 50% { box-shadow: 0 0 0 10px rgba(0,135,61,0); } }
+
+    .prot-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 28px; }
+    .prot-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 20px; }
+    .prot-num { font-family: var(--font-display); font-weight: 900; font-size: 32px; color: var(--green-soft); letter-spacing: -0.04em; margin-bottom: 4px; }
+    .prot-num span { color: var(--green-mid); }
+    .prot-name { font-weight: 700; font-size: 14px; color: var(--white); margin-bottom: 6px; }
+    .prot-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+    .prot-law { font-size: 10px; color: var(--green-mid); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 10px; }
+
+    .verify-box { background: var(--bg); border: 1px solid var(--green); border-radius: 6px; padding: 20px 24px; display: flex; align-items: center; gap: 20px; }
+    .verify-box a { color: var(--green-mid); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── MARKET CONTEXT ── */
+    .market-ctx { padding: 52px 64px; border-bottom: 1px solid var(--border); }
+    .ngx-chart { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 28px; }
+    .ngx-year { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px 20px; }
+    .year-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .year-return { font-family: var(--font-display); font-weight: 900; font-size: 48px; letter-spacing: -0.04em; line-height: 1; margin-bottom: 8px; }
+    .year-context { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .ngx-note { font-size: 10px; color: var(--text-subtle); margin-top: 8px; }
+
+    /* ── FUNDS COMPARISON ── */
+    .funds-section { padding: 52px 64px; border-bottom: 1px solid var(--border); background: var(--surface); }
+
+    .fund-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+    .fund-card[data-filter="top"] { border-left: 3px solid var(--gold); }
+    .fund-card[data-filter="large"] { border-left: 3px solid var(--blue); }
+
+    .fund-header { display: flex; align-items: center; gap: 0; padding: 18px 22px; cursor: pointer; }
+    .fund-rank { font-family: var(--font-display); font-weight: 900; font-size: 20px; color: var(--text-subtle); width: 36px; flex-shrink: 0; }
+    .fund-info { flex: 1; }
+    .fund-name { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--white); margin-bottom: 2px; }
+    .fund-manager { font-size: 11px; color: var(--text-muted); }
+    .fund-badges { display: flex; gap: 6px; align-items: center; flex-shrink: 0; margin: 0 20px; }
+    .fbadge { font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 4px 9px; border-radius: 2px; }
+    .fb-top  { background:rgba(201,168,76,.2);  color:var(--gold-light); border:1px solid rgba(201,168,76,.4); }
+    .fb-large{ background:rgba(45,125,210,.15); color:#5BAAFF;           border:1px solid rgba(45,125,210,.3); }
+    .fb-app  { background:rgba(0,135,61,.15);   color:var(--green-mid);  border:1px solid rgba(0,135,61,.3); }
+    .fb-new  { background:rgba(224,82,82,.12);  color:#FF8080;           border:1px solid rgba(224,82,82,.3); }
+
+    .fund-perf-strip { display: flex; gap: 1px; padding: 0 22px 0 58px; }
+    .perf-col { flex: 1; background: var(--surface-2); padding: 10px 14px; }
+    .perf-col:first-child { border-radius: 0; }
+    .perf-period { font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 6px; }
+    .perf-val { font-family: var(--font-display); font-weight: 900; font-size: 22px; letter-spacing: -0.03em; }
+    .perf-bar-wrap { height: 3px; background: var(--surface-3); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+    .perf-bar { height: 100%; border-radius: 2px; width: 0; transition: width 1.2s cubic-bezier(0.2,0.7,0.3,1); }
+    .pos-high { color: var(--green-light); }
+    .pos-mid  { color: var(--gold-light); }
+    .pos-low  { color: var(--blue); }
+    .na-val   { color: var(--text-subtle); font-size: 16px; }
+
+    /* Fund expand (details) */
+    .fund-card details { }
+    .fund-card details summary { list-style: none; cursor: pointer; }
+    .fund-card details summary::-webkit-details-marker { display: none; }
+    .fund-expand-btn { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); padding: 12px 22px 14px 58px; border-top: 1px solid var(--border); transition: color 180ms ease; }
+    .fund-expand-btn:hover { color: var(--green-mid); }
+    .expand-chev { font-size: 14px; transition: transform 220ms ease; }
+    details[open] .expand-chev { transform: rotate(45deg); }
+    details[open] .fund-expand-btn { color: var(--green-mid); }
+
+    .fund-detail-body { padding: 20px 22px 22px 58px; border-top: 1px solid var(--border); background: var(--surface-2); display: grid; grid-template-columns: 1fr 1fr 200px; gap: 20px; animation: sd 260ms ease; }
+    @keyframes sd { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:translateY(0)} }
+
+    .fd-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fd-metric { background: var(--bg); border-radius: 4px; padding: 10px 12px; }
+    .fd-metric-l { font-size: 9px; color: var(--text-subtle); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; }
+    .fd-metric-v { font-size: 13px; font-weight: 600; color: var(--text); }
+
+    .fd-about p { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 8px; }
+    .fd-about strong { color: var(--text); }
+
+    .fd-cta { display: flex; flex-direction: column; gap: 10px; }
+    .signup-btn { display: block; text-align: center; padding: 13px 20px; background: var(--green); color: var(--white); font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; border-radius: 4px; transition: background 180ms ease, transform 180ms ease; }
+    .signup-btn:hover { background: var(--green-mid); transform: translateY(-1px); }
+    .alt-btn { display: block; text-align: center; padding: 10px 20px; background: var(--surface-3); border: 1px solid var(--border-light); color: var(--text-muted); font-size: 12px; font-weight: 600; border-radius: 4px; transition: all 180ms ease; }
+    .alt-btn:hover { border-color: var(--green); color: var(--green-mid); }
+    .fd-note { font-size: 10px; color: var(--text-subtle); line-height: 1.5; text-align: center; }
+
+    /* ── UK GUIDE ── */
+    .uk-guide { padding: 52px 64px; border-bottom: 1px solid var(--border); }
+    .uk-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
+
+    .steps-col { display: flex; flex-direction: column; gap: 0; }
+    .step-card { display: flex; gap: 16px; padding: 18px 20px; border: 1px solid var(--border); background: var(--surface); margin-bottom: -1px; position: relative; }
+    .step-card:first-child { border-radius: 6px 6px 0 0; }
+    .step-card:last-child { border-radius: 0 0 6px 6px; margin-bottom: 0; }
+    .step-num { font-family: var(--font-display); font-weight: 900; font-size: 28px; color: var(--green); width: 36px; flex-shrink: 0; line-height: 1; }
+    .step-title { font-weight: 700; font-size: 14px; color: var(--white); margin-bottom: 5px; }
+    .step-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+    .step-tag { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 8px; background: var(--green-soft); border: 1px solid rgba(0,135,61,0.3); color: var(--green-mid); border-radius: 2px; margin-top: 8px; }
+
+    .docs-col { }
+    .docs-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px; margin-bottom: 16px; }
+    .docs-title { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--white); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .docs-list { display: flex; flex-direction: column; gap: 8px; }
+    .doc-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .doc-icon { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .req { background: var(--green-soft); }
+    .opt { background: var(--surface-3); }
+
+    /* Platform comparison */
+    .platform-table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+    .platform-table th { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .platform-row { border-bottom: 1px solid var(--border); }
+    .platform-row td { padding: 14px 16px; font-size: 13px; color: var(--text-muted); vertical-align: middle; }
+    .platform-row td:first-child { color: var(--white); font-weight: 600; font-size: 14px; }
+    .platform-row:hover { background: var(--surface-3); }
+    .access-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+    .at-easy { background: rgba(0,135,61,.2); color: var(--green-mid); }
+    .at-med  { background: rgba(201,168,76,.2); color: var(--gold-light); }
+    .at-hard { background: rgba(224,82,82,.15); color:#FF8080; }
+    .plat-link { color: var(--green-mid); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+    .plat-link:hover { text-decoration: underline; }
+
+    /* ── PROJECTIONS ── */
+    .projections { padding: 52px 64px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .proj-disclaimer { font-size: 11px; color: var(--text-subtle); background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 10px 16px; margin-bottom: 24px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .proj-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 22px; }
+    .proj-scenario { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+    .proj-fund { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--white); margin-bottom: 4px; }
+    .proj-period { font-size: 11px; color: var(--text-muted); margin-bottom: 16px; }
+    .proj-invested { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .proj-invested span { color: var(--text); font-weight: 600; }
+    .proj-return { font-family: var(--font-display); font-weight: 900; font-size: 36px; letter-spacing: -0.03em; line-height: 1; margin: 8px 0; }
+    .proj-gain { font-size: 13px; font-weight: 600; }
+    .proj-bars { margin-top: 16px; }
+    .proj-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .proj-bar-label { font-size: 10px; color: var(--text-subtle); width: 48px; flex-shrink: 0; }
+    .proj-bar-track { flex: 1; height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+    .proj-bar-fill { height: 100%; border-radius: 3px; width: 0; transition: width 1.4s cubic-bezier(0.2,0.7,0.3,1); }
+    .proj-bar-val { font-size: 10px; color: var(--text-muted); width: 50px; text-align: right; flex-shrink: 0; }
+
+    /* ── RISK NOTICE ── */
+    .risk-notice { padding: 52px 64px; border-bottom: 1px solid var(--border); }
+    .risk-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 24px; }
+    .risk-point { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+    .risk-icon { width: 24px; height: 24px; border-radius: 4px; background: var(--red-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── FOOTER ── */
+    .footer { padding: 40px 64px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-left { display: flex; flex-direction: column; gap: 6px; }
+    .footer-series { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--white); }
+    .footer-sub { font-size: 12px; color: var(--text-muted); }
+    .footer-right { text-align: right; }
+    .footer-disc { font-size: 10px; color: var(--text-subtle); line-height: 1.6; max-width: 480px; }
+
+    /* Sources */
+    .sources { padding: 24px 64px; border-top: 1px solid var(--border); }
+    .src-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 12px; }
+    .src-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+    .src-link { font-size: 10px; color: var(--text-subtle); display: flex; align-items: center; gap: 6px; }
+    .src-link:hover { color: var(--green-mid); }
+    .src-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border-light); flex-shrink: 0; }
+  </style>
+</head>
+<body>
+<main class="canvas">
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1: HERO
+  ═══════════════════════════════════════ -->
+  <section class="hero section">
+    <div class="hero-badge">
+      <span class="series-tag">Diaspora Investor Series · Part 3</span>
+      <span class="ep-tag">Deep Dive — Money Market Funds</span>
+    </div>
+    <h1 class="hero-headline">
+      Nigerian <span class="g">Money Market</span> Funds<br>
+      <span class="au">Deep Dive</span> — 2026
+    </h1>
+    <p class="hero-sub">The low-risk way to earn 18–24% on your Naira. Yields, the investor protection framework, and a step-by-step guide to investing from the UK. Every fund verified as SEC Nigeria-licensed. All figures sourced from published data.</p>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-val"><span class="count" data-count="24">0</span><span class="u">%</span></span>
+        <div class="hstat-lbl">Top MMF Yield, FY2025 (RT Briscoe 24.32%)</div>
+        <div class="hstat-src">SEC / Nairalytics</div>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val">16.67<span class="u">%</span></span>
+        <div class="hstat-lbl">Industry Avg Yield, 2026 YTD</div>
+        <div class="hstat-src">Nairametrics · as at 24 Apr 2026</div>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val"><span class="u">₦</span>5.68<span class="u">tn</span></span>
+        <div class="hstat-lbl">Total MMF Assets Under Management</div>
+        <div class="hstat-src">~47 funds · ~733K unitholders</div>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val"><span class="u">₦</span><span class="count" data-count="100">0</span></span>
+        <div class="hstat-lbl">Lowest Minimum Entry (Naira)</div>
+        <div class="hstat-src">via Cowrywise</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2: HOW MONEY MARKET FUNDS WORK
+  ═══════════════════════════════════════ -->
+  <section class="how-works section">
+    <div class="section-label">Mechanics</div>
+    <h2 class="section-title">How Nigerian Money Market Funds Work</h2>
+    <p class="section-sub">A money market fund is a low-risk SEC-regulated <span class="tip">Collective Investment Scheme (CIS)<span class="tipbox">The formal legal term for mutual funds in Nigeria. Defined under the Investments and Securities Act 2025 as schemes where the public pools money to invest in a managed portfolio.</span></span> that invests only in short-term, high-quality debt — not shares. It aims to preserve your capital while paying a steady yield.</p>
+
+    <div class="flow-diagram">
+      <div class="flow-step">
+        <div class="flow-icon" style="background:var(--green-soft); border:1px solid var(--green)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="flow-label">You Invest</div>
+        <div class="flow-desc">Subscribe online via fund manager or app from as little as ₦100</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:var(--gold-soft); border:1px solid var(--gold)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="flow-label">Fund Manager</div>
+        <div class="flow-desc">SEC-licensed manager pools your capital with other investors</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:var(--blue-soft); border:1px solid var(--blue)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D7DD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </div>
+        <div class="flow-label">Short-Term Debt</div>
+        <div class="flow-desc">Buys <span class="tip">T-bills, commercial paper &amp; bank placements<span class="tipbox">Treasury bills (Federal Govt debt, ~91–364 days), commercial paper (short-term corporate debt) and fixed deposits with banks. All mature in under a year — that's what makes the fund low-risk.</span></span></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="background:var(--green-soft); border:1px solid var(--green)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="flow-label">Yield Accrues Daily</div>
+        <div class="flow-desc">Interest is earned daily and your <span class="tip">unit value<span class="tipbox">Most Nigerian MMFs hold a constant ₦1.00 unit price and pay out the yield as additional units — so your unit count grows steadily.</span></span> grows steadily</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:24px;">
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:16px 18px;">
+        <div style="font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-subtle); margin-bottom:6px;">BENCHMARK</div>
+        <div style="font-weight:700; font-size:14px; color:var(--white); margin-bottom:4px;">364-Day T-Bill / MPR</div>
+        <div style="font-size:11px; color:var(--text-muted);">Yields track the Treasury-bill rate and the CBN's <span class="tip">MPR<span class="tipbox">Monetary Policy Rate — the CBN's benchmark interest rate. Held at 26.5% as at May 2026. When it's high, MMF yields are high too.</span></span>. High rates = high yields.</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:16px 18px;">
+        <div style="font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-subtle); margin-bottom:6px;">STRUCTURE</div>
+        <div style="font-weight:700; font-size:14px; color:var(--white); margin-bottom:4px;">Open-Ended Unit Trust</div>
+        <div style="font-size:11px; color:var(--text-muted);">Buy or sell any business day at the current <span class="tip">NAV<span class="tipbox">Net Asset Value — the total value of the fund's holdings divided by units outstanding. Calculated daily.</span></span>. Typical 30-day minimum holding period.</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:16px 18px;">
+        <div style="font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-subtle); margin-bottom:6px;">INCOME</div>
+        <div style="font-weight:700; font-size:14px; color:var(--white); margin-bottom:4px;">Steady Interest Income</div>
+        <div style="font-size:11px; color:var(--text-muted);">Returns come from interest, not share prices — far less volatile than equity funds. Near-cash liquidity.</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:16px 18px;">
+        <div style="font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-subtle); margin-bottom:6px;">CURRENCY</div>
+        <div style="font-weight:700; font-size:14px; color:var(--white); margin-bottom:4px;">Naira (₦) Denominated</div>
+        <div style="font-size:11px; color:var(--text-muted);">Yields are in Naira. FX risk applies when converting to GBP — or use a USD money fund (see Risevest).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3: INVESTOR PROTECTION
+  ═══════════════════════════════════════ -->
+  <section class="protection section">
+    <div class="section-label">Trust & Safety</div>
+    <div class="trust-headline">
+      <div class="trust-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h2 class="section-title" style="margin-bottom:0">The Investor Protection Framework</h2>
+    </div>
+    <p class="section-sub" style="margin-top:8px;">Trust is the #1 barrier for diaspora investors. Here is the full legal and regulatory framework protecting your capital in a SEC-licensed Nigerian money market fund — updated for <span class="tip">ISA 2025<span class="tipbox">The Investments and Securities Act 2025, signed into law by President Tinubu in March 2025. Replaces ISA 2007 and significantly strengthens investor protections.</span></span>.</p>
+
+    <div class="prot-grid">
+
+      <div class="prot-card">
+        <div class="prot-num"><span>01</span></div>
+        <div class="prot-name">SEC Nigeria Licensing</div>
+        <div class="prot-desc">Every fund manager, trustee, and custodian must hold an active SEC Nigeria licence before operating. Unlicensed operators are illegal. You can verify any operator instantly at <strong>sec.gov.ng</strong>.</div>
+        <div class="prot-law">Investments &amp; Securities Act 2025</div>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-num"><span>02</span></div>
+        <div class="prot-name">Custodian Separation</div>
+        <div class="prot-desc">Your money is held by an independent <span class="tip">custodian bank<span class="tipbox">A separate institution (e.g. Stanbic IBTC Trustees, First Bank Trustees) that physically holds the fund's assets — completely separate from the fund manager who makes investment decisions.</span></span>, not the fund manager. Even if the fund manager becomes insolvent, your assets remain ring-fenced and recoverable.</div>
+        <div class="prot-law">SEC CIS Rules — Mandatory Segregation</div>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-num"><span>03</span></div>
+        <div class="prot-name">Independent Trustees</div>
+        <div class="prot-desc">A licensed trustee — separate from both manager and custodian — oversees the fund's operations on behalf of investors. They are legally obligated to act in your best interest and can take action if rules are breached.</div>
+        <div class="prot-law">Unit Trust Rules — Fiduciary Duty</div>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-num"><span>04</span></div>
+        <div class="prot-name">Misappropriation Penalties</div>
+        <div class="prot-desc">Under ISA 2025, any fund manager found guilty of misappropriation faces the greater of <strong style="color:var(--red)">₦50,000,000</strong> or <strong style="color:var(--red)">4× the profit made</strong> from the misconduct, plus a <strong style="color:var(--red)">₦50,000 daily fine</strong> and mandatory compensation to investors.</div>
+        <div class="prot-law">ISA 2025 — Section on CIS Misconduct</div>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-num"><span>05</span></div>
+        <div class="prot-name">Ponzi Scheme Criminalisation</div>
+        <div class="prot-desc">ISA 2025 explicitly criminalises Ponzi and pyramid schemes — prescribing <strong style="color:var(--red)">imprisonment and substantial fines</strong> for operators. This creates a clear legal distinction between regulated funds and fraudulent schemes.</div>
+        <div class="prot-law">ISA 2025 — Anti-Fraud Provisions</div>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-num"><span>06</span></div>
+        <div class="prot-name">FATF Grey List Exit</div>
+        <div class="prot-desc">Nigeria was removed from the FATF Financial Crime Grey List in 2024. This means Nigerian financial institutions now operate under internationally recognised anti-money laundering standards — making cross-border transfers easier and safer.</div>
+        <div class="prot-law">FATF Mutual Evaluation — 2024</div>
+      </div>
+
+    </div>
+
+    <div class="verify-box">
+      <div>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div style="flex:1">
+        <div style="font-weight:700; font-size:14px; color:var(--white); margin-bottom:4px;">Always verify before you invest</div>
+        <div style="font-size:12px; color:var(--text-muted);">Check that any fund manager is SEC-licensed before sending money. Use the official register: <a href="https://sec.gov.ng/for-investors/find-a-registered-operator/" target="_blank" rel="noopener">sec.gov.ng/for-investors/find-a-registered-operator</a></div>
+      </div>
+      <div style="background:var(--green); padding:10px 20px; border-radius:4px; font-size:12px; font-weight:700; color:var(--white); white-space:nowrap;">
+        ⚠️ If a fund is not listed — do not invest.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4: MARKET CONTEXT
+  ═══════════════════════════════════════ -->
+  <section class="market-ctx section">
+    <div class="section-label">Market Background</div>
+    <h2 class="section-title">Why MMF Yields Are So High Right Now</h2>
+    <p class="section-sub">Money market yields track interest rates. Nigeria's rates are among the highest in the world — which is exactly why these funds pay 16–24% on cash-like risk.</p>
+
+    <div class="ngx-chart">
+      <div class="ngx-year" style="border-color:var(--green)">
+        <div class="year-label">Monetary Policy Rate (MPR)</div>
+        <div class="year-return" style="color:var(--green-light)">26.5%</div>
+        <div class="year-context">The CBN's benchmark rate, held steady at 26.5% in May 2026 after earlier hikes to fight inflation. A high MPR pushes up every short-term rate in the economy — directly lifting money market fund yields.</div>
+        <div class="ngx-note">Source: Central Bank of Nigeria · May 2026</div>
+      </div>
+      <div class="ngx-year">
+        <div class="year-label">364-Day T-Bill True Yield</div>
+        <div class="year-return" style="color:var(--gold)">19.26%</div>
+        <div class="year-context">Treasury bills are the risk-free backbone of every MMF. The 1-year true yield sits near 19%, with the average stop rate around 16%. Commercial paper pays even more — averaging ~22.5%.</div>
+        <div class="ngx-note">Source: CBN / Nairametrics · 2026</div>
+      </div>
+      <div class="ngx-year">
+        <div class="year-label">Industry Avg Yield (2026 YTD)</div>
+        <div class="year-return" style="color:var(--blue)">16.67%</div>
+        <div class="year-context">Across ~47 funds holding ₦5.68 trillion (as at 24 Apr 2026), the average MMF returned 16.67% YTD. The top 10 averaged 18.54%, and the very best — RT Briscoe — reached 23.41%. Far above any bank savings account.</div>
+        <div class="ngx-note">Source: Nairametrics · April 2026</div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:18px 24px; margin-top:16px; display:flex; gap:24px; align-items:center;">
+      <div>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+        <strong style="color:var(--white)">Two cautions for UK investors:</strong> (1) <strong>FX risk</strong> — these yields are in Naira; a 20% Naira/GBP slide turns a 20% Naira yield into roughly break-even in sterling. (2) <strong>Rates can fall</strong> — if the CBN cuts the MPR as inflation eases, MMF yields drop with it. Today's high yields are not locked in for future years.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5: TOP FUNDS COMPARISON
+  ═══════════════════════════════════════ -->
+  <section class="funds-section section">
+    <div class="section-label">Fund Intelligence</div>
+    <h2 class="section-title">Top Nigerian Money Market Funds</h2>
+    <p class="section-sub">First, the full 2025 SEC/Nairalytics ranking by yield. Then expandable profiles of the funds a UK-based investor can actually open — with sign-up links. All figures from published reports; see sources at foot of page.</p>
+
+    <div class="data-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+      <span><strong style="color:var(--gold-light)">Data note:</strong> Full-year 2025 YTD-yield figures are from SEC / Nairalytics; 2026 YTD figures are as at 24 Apr 2026 (Nairametrics). The highest-yielding funds are often small and institutional — yield alone is not a reason to invest. Past performance does not guarantee future yields.</span>
+    </div>
+
+    <!-- Full 2025 SEC Ranking Table -->
+    <div style="margin-bottom:34px;">
+      <div class="section-label" style="margin-bottom:10px;">Top 10 by YTD Yield — Full Year 2025</div>
+      <table class="platform-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Fund</th>
+            <th>Manager</th>
+            <th>2025 YTD Yield</th>
+            <th>Fund NAV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="platform-row"><td>1</td><td>RT Briscoe Savings &amp; Investment</td><td>DLM Asset Management</td><td style="color:var(--green-light); font-weight:700;">24.32%</td><td>₦71.71M</td></tr>
+          <tr class="platform-row"><td>2</td><td>Page Money Market Fund</td><td>Page Financial Holdings</td><td style="color:var(--green-light); font-weight:700;">22.11%</td><td>₦1.12BN</td></tr>
+          <tr class="platform-row"><td>3</td><td>STL Money Market Fund</td><td>STL Asset Management</td><td style="color:var(--green-mid); font-weight:700;">20.50%</td><td>₦7.28BN</td></tr>
+          <tr class="platform-row"><td>4</td><td>EDC Money Market Fund — Class B</td><td>EDC Fund Management</td><td style="color:var(--green-mid); font-weight:700;">19.98%</td><td>₦11.40BN</td></tr>
+          <tr class="platform-row"><td>5</td><td>TrustBanc Money Market Fund</td><td>TrustBanc Asset Mgmt</td><td style="color:var(--green-mid); font-weight:700;">19.63%</td><td>₦11.80BN</td></tr>
+          <tr class="platform-row"><td>6</td><td>EDC Money Market Fund — Class A</td><td>EDC Fund Management</td><td style="color:var(--green-mid); font-weight:700;">19.59%</td><td>₦85.87BN</td></tr>
+          <tr class="platform-row"><td>7</td><td>Zedcrest Money Market Fund</td><td>Zedcrest Investment Mgrs</td><td style="color:var(--gold-light); font-weight:700;">19.53%</td><td>₦10.13BN</td></tr>
+          <tr class="platform-row"><td>8</td><td>Meristem Money Market Fund</td><td>Meristem Wealth Mgmt</td><td style="color:var(--gold-light); font-weight:700;">19.00%</td><td>₦85.63BN</td></tr>
+          <tr class="platform-row"><td>9</td><td>Norrenberger Money Market Fund</td><td>Norrenberger Asset Mgmt</td><td style="color:var(--gold-light); font-weight:700;">18.80%</td><td>₦32.37BN</td></tr>
+          <tr class="platform-row"><td>10</td><td>First Ally Money Market Fund</td><td>First Ally Asset Mgmt</td><td style="color:var(--gold-light); font-weight:700;">18.71%</td><td>₦4.22BN</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px; color:var(--text-subtle); margin-top:8px;">Source: SEC, Nairalytics — Top 10 performing money market mutual funds by YTD yield in 2025.</div>
+    </div>
+
+    <div class="section-label" style="margin-bottom:10px;">Profiles — Funds You Can Open from the UK</div>
+    <div class="filter-chips">
+      <button class="chip active" data-ffilter="all">All Funds</button>
+      <button class="chip" data-ffilter="top">Highest Yield</button>
+      <button class="chip" data-ffilter="large">Large &amp; Established</button>
+      <button class="chip" data-ffilter="app">App / Easy Access</button>
+    </div>
+
+    <!-- FUND 1: RT BRISCOE (DLM) -->
+    <details class="fund-card" data-tags="top">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#1</div>
+          <div class="fund-info">
+            <div class="fund-name">RT Briscoe Savings &amp; Investment Fund</div>
+            <div class="fund-manager">DLM Asset Management Ltd · SEC Licensed</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-top">Highest Yield</span>
+            <span class="fbadge fb-new">Niche / Limited Access</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">FY 2025 Yield</div>
+            <div class="perf-val pos-high">24.32%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="97" style="background:var(--green-light)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">2026 YTD Yield</div>
+            <div class="perf-val pos-high">23.41%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="94" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Fund NAV</div>
+            <div class="perf-val" style="color:var(--gold-light); font-size:16px">₦72M–124M</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:#FF7070; font-size:16px">Limited</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; How to Access</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (money market)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Fund NAV</div><div class="fd-metric-v">~₦72M–124M (very small)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Unitholders</div><div class="fd-metric-v">~30 (niche/institutional)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Holdings</div><div class="fd-metric-v">T-bills, CP, bank placements</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Fund Type</div><div class="fd-metric-v">Open-ended money market</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Custodian</div><div class="fd-metric-v">SEC-mandated separate custodian</div></div>
+        </div>
+        <div class="fd-about">
+          <p>RT Briscoe Savings &amp; Investment, managed by DLM Asset Management, was the <strong>highest-yielding money market fund in Nigeria for 2025 at 24.32%</strong>, and still topped the table in April 2026 at <strong>23.41% YTD</strong>. An exceptional yield for cash-like risk.</p>
+          <p><strong>The catch:</strong> it is tiny — a NAV of roughly ₦72–124 million across only ~30 unitholders. Funds this small are typically institutional or relationship-based and are <strong>not openly marketed to retail or diaspora investors</strong>. Its yield is shown here for context, but it is unlikely to be a practical option for most readers.</p>
+          <p><strong>Suitable for:</strong> Illustrative benchmark of what the very top of the market pays. For accessible alternatives, see the funds below.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://sec.gov.ng/for-investors/find-a-registered-operator/" target="_blank" rel="noopener" class="signup-btn">→ Verify DLM Asset Management on SEC register</a>
+          <div class="fd-note">No public retail sign-up. Contact DLM Asset Management directly and confirm SEC licensing before investing.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 2: STL -->
+    <details class="fund-card" data-tags="top">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#2</div>
+          <div class="fund-info">
+            <div class="fund-name">STL Money Market Fund</div>
+            <div class="fund-manager">STL Asset Management Ltd · SEC Licensed</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-top">Top YTD 2026</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">FY 2025 Yield</div>
+            <div class="perf-val pos-high">20.50%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="82" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">2026 YTD Yield</div>
+            <div class="perf-val pos-high">20.24%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="81" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Fund NAV</div>
+            <div class="perf-val" style="color:var(--gold-light); font-size:16px">₦7.28BN</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--gold-light); font-size:16px">Direct</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (money market)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Fund NAV</div><div class="fd-metric-v">~₦7.28 billion</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Holdings</div><div class="fd-metric-v">T-bills, CP, fixed deposits</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Liquidity</div><div class="fd-metric-v">Daily (open-ended)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Manager</div><div class="fd-metric-v">STL Asset Management</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Access</div><div class="fd-metric-v">Direct / online</div></div>
+        </div>
+        <div class="fd-about">
+          <p>STL Money Market Fund was a standout of early 2026, <strong>topping the industry's YTD returns at 20.24%</strong> when total money market assets crossed ₦5.46 trillion — and it delivered <strong>20.50% for full-year 2025</strong>. With a ₦7.28bn NAV it is mid-sized: large enough to be credible, small enough to stay nimble.</p>
+          <p>Managed by STL Asset Management, the fund invests in the standard money market toolkit — Treasury bills, commercial paper and bank placements — prioritising capital preservation and steady income over the volatility of equities.</p>
+          <p><strong>Suitable for:</strong> Investors who want a consistent top-tier yield from an SEC-licensed manager and are comfortable opening an account directly.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://sec.gov.ng/for-investors/find-a-registered-operator/" target="_blank" rel="noopener" class="signup-btn">→ Verify STL Asset Management on SEC register</a>
+          <div class="fd-note">Onboard directly with STL Asset Management. BVN, NIN and valid ID required. Always confirm SEC licensing first.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 3: STANBIC IBTC MMF -->
+    <details class="fund-card" data-tags="large app">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#3</div>
+          <div class="fund-info">
+            <div class="fund-name">Stanbic IBTC Money Market Fund</div>
+            <div class="fund-manager">Stanbic IBTC Asset Management Ltd · SEC Licensed</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-large">Largest &amp; Most Trusted</span>
+            <span class="fbadge fb-app">Diaspora Banking</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">Indicative Yield</div>
+            <div class="perf-val pos-high">~20%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="80" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Min Investment</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">₦5,000</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Top-up</div>
+            <div class="perf-val" style="color:var(--gold-light); font-size:16px">₦1,000</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">Easy</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (conservative)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Min Investment</div><div class="fd-metric-v">₦5,000 (top-ups from ₦1,000)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Holdings</div><div class="fd-metric-v">T-bills, CP &amp; deposits rated BBB+</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Holding Period</div><div class="fd-metric-v">30-day minimum</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Parent</div><div class="fd-metric-v">Standard Bank Group (South Africa)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Diaspora Service</div><div class="fd-metric-v" style="color:var(--green-mid)">Dedicated Diaspora Banking</div></div>
+        </div>
+        <div class="fd-about">
+          <p>Nigeria's <strong>best-known and one of the largest money market funds</strong>, managed by Stanbic IBTC Asset Management and backed by Standard Bank Group — one of Africa's biggest banks. It invests 100% in high-grade short-term securities (T-bills, commercial paper, bank deposits rated BBB and above) and recently yielded around <strong>20–21%</strong>.</p>
+          <p>The ₦5,000 minimum (≈ £2.50) and ₦1,000 top-ups make it extremely accessible. Stanbic offers a <strong>dedicated Diaspora Banking service</strong> for Nigerians abroad — including UK residents — so you can open and manage the fund remotely. Online redemptions up to ₦5M/day after the 30-day minimum holding period.</p>
+          <p><strong>Suitable for:</strong> Most diaspora investors — the sensible default for a first money market fund. Maximum institutional trust, low minimum, easy remote access.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://www.stanbicibtcfundsmanagement.com/invest-now/fund/simm" target="_blank" rel="noopener" class="signup-btn">→ Invest in the Stanbic IBTC MMF</a>
+          <a href="https://www.stanbicibtcbank.com/nigeriabank/personal/products-and-services/specialized-services/diaspora-banking" target="_blank" rel="noopener" class="alt-btn">🌍 Stanbic Diaspora Banking Portal</a>
+          <div class="fd-note">BVN/NRBVN, NIN, valid passport required. Dedicated diaspora advisors available.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 4: ARM MMF -->
+    <details class="fund-card" data-tags="large app">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#4</div>
+          <div class="fund-info">
+            <div class="fund-name">ARM Money Market Fund</div>
+            <div class="fund-manager">ARM Investment Managers Ltd · SEC Licensed · AA Rated (Agusto &amp; Co.)</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-large">AA Rated Manager</span>
+            <span class="fbadge fb-app">App Access</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">Indicative Yield</div>
+            <div class="perf-val pos-high">~19.7%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="79" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Min Investment</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">₦10,000</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Manager Rating</div>
+            <div class="perf-val" style="color:var(--gold-light); font-size:16px">AA</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">App</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">Credit Rating</div><div class="fd-metric-v" style="color:var(--green-mid)">AA (Agusto &amp; Co.) — Highest in Nigeria</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (conservative)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Min Investment</div><div class="fd-metric-v">₦10,000 (top-ups from ₦5,000)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Holdings</div><div class="fd-metric-v">T-bills, CP &amp; high-grade deposits</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Track Record</div><div class="fd-metric-v">20+ years in operation</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Access</div><div class="fd-metric-v" style="color:var(--green-mid)">ARM ONE app / Online</div></div>
+        </div>
+        <div class="fd-about">
+          <p>ARM Investment Managers holds the <strong>highest Agusto &amp; Co. AA rating of any Nigerian asset management firm</strong> — a mark of exceptional credit quality, governance, and operational standards. Its money market fund invests entirely in short-term, high-grade instruments and recently yielded around <strong>19–20%</strong>.</p>
+          <p>With 20+ years of operation and a multi-fund platform, ARM is among the most institutionally credible managers on this list. The ₦10,000 minimum (≈ £5) is accessible for diaspora investors, and the <strong>ARM ONE app</strong> lets you open and manage the fund remotely.</p>
+          <p><strong>Suitable for:</strong> Diaspora investors who prioritise manager credibility and a long track record alongside a competitive, stable yield.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://www.arm.com.ng/arm-investment-managers/mutual-fund/" target="_blank" rel="noopener" class="signup-btn">→ Invest at arm.com.ng</a>
+          <div class="fd-note">BVN/NRBVN, NIN, valid ID required. ARM also offers a Shariah-compliant fixed-income fund.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 5: COWRYWISE -->
+    <details class="fund-card" data-tags="app">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#5</div>
+          <div class="fund-info">
+            <div class="fund-name">Cowrywise Money Market Fund</div>
+            <div class="fund-manager">Meristem Wealth Mgmt (fund manager) · via Cowrywise app</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-app">Lowest Entry ₦100</span>
+            <span class="fbadge fb-app">Best for Beginners</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">Indicative Yield</div>
+            <div class="perf-val pos-high">~18.5–19%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="75" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Min Investment</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">₦100</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Platform</div>
+            <div class="perf-val" style="color:var(--gold-light); font-size:16px">App</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">Instant</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">Access Route</div><div class="fd-metric-v" style="color:var(--green-mid)">Cowrywise app (iOS / Android / web)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (conservative)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Min Investment</div><div class="fd-metric-v">From ₦100 — lowest on this list</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Underlying Fund</div><div class="fd-metric-v">SEC-registered MMF (Meristem)</div></div>
+        </div>
+        <div class="fd-about">
+          <p>Cowrywise is a popular Nigerian wealth-tech app that gives retail and diaspora investors access to <strong>SEC-registered money market funds</strong> with an exceptionally low ₦100 minimum. The underlying MMF is managed by a licensed asset manager (Meristem), with Cowrywise handling the digital onboarding and dashboard.</p>
+          <p>It is one of the <strong>lowest-friction routes for diaspora investors</strong> — full sign-up, funding and redemption happen in-app, and recent yields have sat around <strong>18.5–19%</strong>. Ideal for testing the waters before committing larger sums.</p>
+          <p><strong>Suitable for:</strong> First-time and smaller investors who want to start with very little, manage everything from a phone, and keep an easily-accessible Naira savings pot.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://cowrywise.com/mutual-funds" target="_blank" rel="noopener" class="signup-btn">→ Explore funds on Cowrywise</a>
+          <div class="fd-note">BVN required for verification. Yields are not guaranteed and move with market rates.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 6: FBN MMF -->
+    <details class="fund-card" data-tags="large app">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#6</div>
+          <div class="fund-info">
+            <div class="fund-name">FBN Money Market Fund</div>
+            <div class="fund-manager">FBNQuest Asset Management · SEC Licensed</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-large">Tier-1 Bank Backed</span>
+            <span class="fbadge fb-app">App Access</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">Indicative Yield</div>
+            <div class="perf-val pos-high">~18.6%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="74" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Min Investment</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">₦5,000</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Backing</div>
+            <div class="perf-val" style="color:var(--gold-light); font-size:16px">FBN Group</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">App</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (conservative)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Min Investment</div><div class="fd-metric-v">₦5,000 (top-ups from ₦5,000)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Holdings</div><div class="fd-metric-v">T-bills, CP &amp; bank placements</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Parent</div><div class="fd-metric-v">First Bank of Nigeria (est. 1894)</div></div>
+        </div>
+        <div class="fd-about">
+          <p>The FBN Money Market Fund is managed by <strong>FBNQuest Asset Management</strong>, the wealth arm of First Bank of Nigeria — the country's oldest bank, founded in 1894. It invests in short-term, high-grade instruments and recently yielded around <strong>18–19%</strong>.</p>
+          <p>The ₦5,000 minimum (≈ £2.50) is highly accessible, and the fund can be opened and managed via the <strong>FBNQuest online platform and mobile app</strong> — convenient for diaspora investors who already bank with First Bank.</p>
+          <p><strong>Suitable for:</strong> Investors who value the backing of a long-established tier-1 banking group and want a stable, liquid Naira savings vehicle.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://fbnquest.com/asset-management/mutual-funds/" target="_blank" rel="noopener" class="signup-btn">→ Invest at fbnquest.com</a>
+          <div class="fd-note">BVN/NRBVN, NIN, valid ID required. Existing First Bank customers can onboard faster.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 7: FCMB MMF -->
+    <details class="fund-card" data-tags="large app">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#7</div>
+          <div class="fund-info">
+            <div class="fund-name">FCMB Money Market Fund</div>
+            <div class="fund-manager">FCMB Asset Management Ltd · SEC Licensed</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-large">Bank Backed</span>
+            <span class="fbadge fb-app">App Access</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">Indicative Yield</div>
+            <div class="perf-val pos-high">~18.8%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="75" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Min Investment</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">₦25,000</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Backing</div>
+            <div class="perf-val" style="color:var(--gold-light); font-size:16px">FCMB Group</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">App</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (conservative)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Min Investment</div><div class="fd-metric-v">₦25,000 (top-ups from ₦10,000)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Holdings</div><div class="fd-metric-v">T-bills, CP &amp; fixed deposits</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Parent</div><div class="fd-metric-v">FCMB Group Plc</div></div>
+        </div>
+        <div class="fd-about">
+          <p>The FCMB Money Market Fund is managed by <strong>FCMB Asset Management</strong>, part of FCMB Group — one of Nigeria's established commercial banking groups. It invests in short-term, investment-grade instruments and recently yielded around <strong>18–19%</strong>.</p>
+          <p>With a ₦25,000 minimum (≈ £13) and online/app access, it is a solid bank-backed option for diaspora investors, particularly those already within the FCMB ecosystem.</p>
+          <p><strong>Suitable for:</strong> Investors who want a mainstream, bank-backed money market fund with reliable infrastructure and a competitive yield.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://www.fcmbassetmanagement.com/" target="_blank" rel="noopener" class="signup-btn">→ Invest at fcmbassetmanagement.com</a>
+          <div class="fd-note">BVN/NRBVN, NIN, valid ID required. Verify current minimum and yield before investing.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 8: MERISTEM MMF -->
+    <details class="fund-card" data-tags="large app">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#8</div>
+          <div class="fund-info">
+            <div class="fund-name">Meristem Money Market Fund</div>
+            <div class="fund-manager">Meristem Wealth Management Ltd · SEC Licensed</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-large">FY2025: 19.00%</span>
+            <span class="fbadge fb-app">App Access</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">FY2025 Yield</div>
+            <div class="perf-val pos-high">19.00%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="76" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Indicative Now</div>
+            <div class="perf-val pos-mid">~17.9%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="72" style="background:var(--gold)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Fund Size</div>
+            <div class="perf-val" style="color:var(--blue); font-size:15px">₦85.6BN</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">App</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">2025 Ranking</div><div class="fd-metric-v" style="color:var(--gold-light)">Top 10 by yield (SEC data)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (conservative)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Fund Size</div><div class="fd-metric-v">≈ ₦85.6 billion NAV</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Access</div><div class="fd-metric-v" style="color:var(--green-mid)">Meristem app / Online</div></div>
+        </div>
+        <div class="fd-about">
+          <p>The Meristem Money Market Fund was one of the <strong>top-yielding sizeable MMFs in 2025, returning around 19.00%</strong> per the SEC/Nairalytics ranking — strong for a fund of its scale (≈₦85.6bn). It invests in short-term, high-grade Naira instruments.</p>
+          <p>Meristem Wealth Management is a well-established Nigerian capital markets firm with a multi-asset platform and digital onboarding, making this MMF reasonably accessible for diaspora investors.</p>
+          <p><strong>Suitable for:</strong> Yield-focused investors who still want a fund of meaningful size and an established manager rather than a niche institutional vehicle.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://www.meristemng.com/" target="_blank" rel="noopener" class="signup-btn">→ Invest at meristemng.com</a>
+          <div class="fd-note">BVN, NIN, valid ID required. Contact Meristem for diaspora onboarding support.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 9: NORRENBERGER MMF -->
+    <details class="fund-card" data-tags="large app">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#9</div>
+          <div class="fund-info">
+            <div class="fund-name">Norrenberger Money Market Fund</div>
+            <div class="fund-manager">Norrenberger Asset Management · SEC Licensed</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-large">FY2025: 18.80%</span>
+            <span class="fbadge fb-app">App Access</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">FY2025 Yield</div>
+            <div class="perf-val pos-high">18.80%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="75" style="background:var(--green-mid)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Indicative Now</div>
+            <div class="perf-val pos-mid">~17.5%</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="70" style="background:var(--gold)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Min Investment</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">₦10,000</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">App</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">2025 Ranking</div><div class="fd-metric-v" style="color:var(--gold-light)">Top 10 by yield (SEC data)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--green-mid)">Low (conservative)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Min Investment</div><div class="fd-metric-v">≈ ₦10,000</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Access</div><div class="fd-metric-v" style="color:var(--green-mid)">Norrenberger app / Online</div></div>
+        </div>
+        <div class="fd-about">
+          <p>The Norrenberger Money Market Fund posted a strong <strong>FY2025 yield of around 18.80%</strong>, placing it among the top sizeable MMFs in the SEC ranking. Norrenberger is a Nigerian financial services group offering asset management, securities and advisory.</p>
+          <p>The fund invests in short-term, high-grade Naira instruments and is accessible online and via the Norrenberger app, with a modest minimum suited to diaspora investors.</p>
+          <p><strong>Suitable for:</strong> Investors comfortable with a mid-sized independent manager who want a competitive yield and digital access.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://norrenberger.com/" target="_blank" rel="noopener" class="signup-btn">→ Invest at norrenberger.com</a>
+          <div class="fd-note">BVN, NIN, valid ID required. Confirm current minimum and yield directly with Norrenberger.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- FUND 10: RISEVEST (USD) -->
+    <details class="fund-card" data-tags="app">
+      <summary>
+        <div class="fund-header">
+          <div class="fund-rank">#10</div>
+          <div class="fund-info">
+            <div class="fund-name">Risevest — Fixed Income (Dollar) Option</div>
+            <div class="fund-manager">Rise Vest Technologies · USD-denominated · via app</div>
+          </div>
+          <div class="fund-badges">
+            <span class="fbadge fb-app">USD Option</span>
+            <span class="fbadge fb-app">From $10</span>
+          </div>
+        </div>
+        <div class="fund-perf-strip">
+          <div class="perf-col">
+            <div class="perf-period">Target Return</div>
+            <div class="perf-val pos-mid">~8–10% USD</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="38" style="background:var(--gold)"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Currency</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">US Dollar</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Min Investment</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">$10</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+          <div class="perf-col">
+            <div class="perf-period">Access</div>
+            <div class="perf-val" style="color:var(--green-mid); font-size:16px">App</div>
+            <div class="perf-bar-wrap"><div class="perf-bar" data-width="0"></div></div>
+          </div>
+        </div>
+        <div class="fund-expand-btn">
+          <span>Details &amp; Sign Up</span><span class="expand-chev">+</span>
+        </div>
+      </summary>
+      <div class="fund-detail-body">
+        <div class="fd-metrics">
+          <div class="fd-metric"><div class="fd-metric-l">Denomination</div><div class="fd-metric-v" style="color:var(--green-mid)">US Dollar (no Naira FX risk)</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Risk Profile</div><div class="fd-metric-v" style="color:var(--gold-light)">Low–Medium</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Min Investment</div><div class="fd-metric-v">From $10</div></div>
+          <div class="fd-metric"><div class="fd-metric-l">Note</div><div class="fd-metric-v">US-asset backed, not a Naira MMF</div></div>
+        </div>
+        <div class="fd-about">
+          <p>Risevest is a popular app offering <strong>US-dollar-denominated investment plans</strong>, including a lower-risk fixed-income option targeting roughly <strong>8–10% in USD terms</strong>. It is not a Nigerian Naira money market fund — but it is included here as the natural <strong>dollar alternative</strong> for diaspora investors who want to avoid Naira depreciation entirely.</p>
+          <p>Because returns and your capital are held in dollars, you sidestep the FX risk that erodes Naira MMF returns when measured in GBP — at the cost of a lower headline yield. Full sign-up, funding and withdrawal happen in-app.</p>
+          <p><strong>Suitable for:</strong> Diaspora investors whose main goal is preserving value in hard currency rather than chasing high Naira yields. A useful counterweight to the Naira funds above.</p>
+        </div>
+        <div class="fd-cta">
+          <a href="https://risevest.com/" target="_blank" rel="noopener" class="signup-btn">→ Explore plans at risevest.com</a>
+          <div class="fd-note">USD returns are not guaranteed. This is a dollar product, not a Naira money market fund — compare on a like-for-like (GBP) basis.</div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 6: HOW TO INVEST FROM THE UK
+  ═══════════════════════════════════════ -->
+  <section class="uk-guide section">
+    <div class="section-label">UK Diaspora Guide</div>
+    <h2 class="section-title">How to Invest from the UK — Step by Step</h2>
+    <p class="section-sub">All of these funds are accessible to UK-based Nigerians. Here is the exact process, documents required, and platform comparison.</p>
+
+    <div class="uk-layout">
+      <div class="steps-col">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Get Your BVN (if you don't have one)</div>
+            <div class="step-desc">A <span class="tip">Bank Verification Number<span class="tipbox">Nigeria's unique biometric identity number linked to all your Nigerian bank accounts. Required for all financial services in Nigeria including mutual fund investments.</span></span> (BVN) is required. UK residents can enrol remotely using the NIBSS Non-Resident BVN (NRBVN) system — no travel to Nigeria needed.</div>
+            <span class="step-tag">→ nibss-plc.com.ng/nrbvn</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Choose Your Fund &amp; Platform</div>
+            <div class="step-desc">Pick a fund from the profiles above. Choose whether to invest directly via the fund manager or via an app (Cowrywise, Stanbic, ARM ONE). Direct investment gives more control; apps offer easier UX and lower minimums — Cowrywise starts from just ₦100.</div>
+            <span class="step-tag">Platform comparison below ↓</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Complete KYC Online</div>
+            <div class="step-desc">Upload your BVN, NIN (or Nigerian passport), and UK proof of address. Most platforms complete verification within 24–48 hours. Some require a selfie with your ID (standard anti-fraud check).</div>
+            <span class="step-tag">All done remotely — no branch visit</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Fund Your Account</div>
+            <div class="step-desc">Transfer Naira from your Nigerian bank account. If sending from the UK, use a remittance service (Sendwave, Wise, Grey, or your bank) to convert GBP→NGN first. Fund your platform wallet, then subscribe to the money market fund.</div>
+            <span class="step-tag">Watch: transfer fees &amp; FX spread</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <div>
+            <div class="step-title">Use as Short-Term Savings &amp; Reinvest</div>
+            <div class="step-desc">MMFs suit short-term goals and emergency funds — your capital stays stable and liquid. Most pay interest that you can auto-reinvest (compounding) or withdraw. Watch the minimum holding period (often 30 days) before redeeming, and review the yield periodically as rates move.</div>
+            <span class="step-tag">Ideal horizon = 0–18 months / cash buffer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="docs-col">
+        <div class="docs-card">
+          <div class="docs-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Documents Required
+          </div>
+          <div class="docs-list">
+            <div class="doc-item">
+              <div class="doc-icon req"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><strong style="color:var(--white)">BVN (or NRBVN for diaspora)</strong> — your unique bank ID number</div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon req"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><strong style="color:var(--white)">Valid ID</strong> — Nigerian international passport preferred (most widely accepted)</div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon req"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><strong style="color:var(--white)">UK Proof of Address</strong> — utility bill, bank statement, or council tax letter (not older than 3 months)</div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon req"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00A84F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><strong style="color:var(--white)">Nigerian Phone Number</strong> — linked to your BVN for OTP verification</div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon opt" style="background:var(--surface-3)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              <div><strong style="color:var(--text-muted)">NIN (optional on some platforms)</strong> — National Identification Number, increasingly required</div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon opt" style="background:var(--surface-3)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              <div><strong style="color:var(--text-muted)">Nigerian Bank Account</strong> — most platforms require one to receive withdrawals</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-card">
+          <div class="docs-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+            UK Tax Note
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); line-height:1.65;">
+            As a UK resident, gains from Nigerian mutual funds may be subject to <strong style="color:var(--white)">UK Capital Gains Tax (CGT)</strong> and any dividend income may be subject to Income Tax. The £3,000 CGT annual exemption (2024/25) and the £500 dividend allowance apply. <strong style="color:var(--gold-light)">Consult a UK tax adviser</strong> before investing significant sums — especially if you are not domiciled in the UK.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Platform Comparison Table -->
+    <div style="margin-top:36px;">
+      <div class="section-label" style="margin-bottom:10px;">Platform Comparison</div>
+      <table class="platform-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Funds Available</th>
+            <th>Min Investment</th>
+            <th>Diaspora Ease</th>
+            <th>Best For</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="platform-row">
+            <td>Cowrywise</td>
+            <td>SEC-registered MMF</td>
+            <td style="color:var(--green-mid)">₦100</td>
+            <td><span class="access-tag at-easy">Easy</span></td>
+            <td>First-time investors, smallest entry, app-only</td>
+            <td><a href="https://cowrywise.com/mutual-funds" target="_blank" rel="noopener" class="plat-link">cowrywise.com ↗</a></td>
+          </tr>
+          <tr class="platform-row">
+            <td>Stanbic IBTC</td>
+            <td>Stanbic IBTC MMF</td>
+            <td style="color:var(--green-mid)">₦5,000</td>
+            <td><span class="access-tag at-easy">Easy</span></td>
+            <td>Diaspora banking + the default trusted MMF</td>
+            <td><a href="https://www.stanbicibtcfundsmanagement.com/invest-now/fund/simm" target="_blank" rel="noopener" class="plat-link">stanbicibtc ↗</a></td>
+          </tr>
+          <tr class="platform-row">
+            <td>ARM (ARM ONE)</td>
+            <td>ARM Money Market Fund</td>
+            <td style="color:var(--green-mid)">₦10,000</td>
+            <td><span class="access-tag at-easy">Easy</span></td>
+            <td>AA-rated manager, strong credibility</td>
+            <td><a href="https://www.arm.com.ng/arm-investment-managers/mutual-fund/" target="_blank" rel="noopener" class="plat-link">arm.com.ng ↗</a></td>
+          </tr>
+          <tr class="platform-row">
+            <td>FBNQuest</td>
+            <td>FBN Money Market Fund</td>
+            <td style="color:var(--green-mid)">₦5,000</td>
+            <td><span class="access-tag at-med">Medium</span></td>
+            <td>Tier-1 bank backing (First Bank group)</td>
+            <td><a href="https://fbnquest.com/asset-management/mutual-funds/" target="_blank" rel="noopener" class="plat-link">fbnquest.com ↗</a></td>
+          </tr>
+          <tr class="platform-row">
+            <td>FCMB AM</td>
+            <td>FCMB Money Market Fund</td>
+            <td style="color:var(--gold-light)">₦25,000</td>
+            <td><span class="access-tag at-med">Medium</span></td>
+            <td>Mainstream bank-backed MMF</td>
+            <td><a href="https://www.fcmbassetmanagement.com" target="_blank" rel="noopener" class="plat-link">fcmbassetmanagement.com ↗</a></td>
+          </tr>
+          <tr class="platform-row">
+            <td>PiggyVest</td>
+            <td>Money market / savings products</td>
+            <td style="color:var(--green-mid)">Low</td>
+            <td><span class="access-tag at-easy">Easy</span></td>
+            <td>Beginners who want automated savings + yield</td>
+            <td><a href="https://www.piggyvest.com" target="_blank" rel="noopener" class="plat-link">piggyvest.com ↗</a></td>
+          </tr>
+          <tr class="platform-row">
+            <td>Risevest</td>
+            <td>USD fixed-income option</td>
+            <td style="color:var(--green-mid)">$10</td>
+            <td><span class="access-tag at-easy">Easy</span></td>
+            <td>Diaspora investors wanting a dollar alternative</td>
+            <td><a href="https://risevest.com" target="_blank" rel="noopener" class="plat-link">risevest.com ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 7: ILLUSTRATIVE PROJECTIONS
+  ═══════════════════════════════════════ -->
+  <section class="projections section">
+    <div class="section-label">Illustrative Scenarios</div>
+    <h2 class="section-title">What ₦500,000 Would Earn in a Year</h2>
+    <p class="section-sub">Illustrative scenarios based on current money market yields. Shows roughly how much interest ₦500,000 could earn over 12 months at three different yield levels — before fees, taxes and FX.</p>
+    <div class="proj-disclaimer">⚠️ <strong>These are illustrative figures for education only.</strong> They are based on historical returns and do not account for fund fees, taxes, FX conversion costs, or timing of investment. Past performance does not predict future results. Not financial advice.</div>
+
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-scenario" style="color:var(--green-mid)">Top-Yield Scenario</div>
+        <div class="proj-fund">Best accessible yield (~24.32%)</div>
+        <div class="proj-period">Highest 2025 MMF yield (RT Briscoe / institutional tier)</div>
+        <div class="proj-invested">If you invested: <span>₦500,000</span></div>
+        <div class="proj-return" style="color:var(--green-light)">₦621,600</div>
+        <div class="proj-gain" style="color:var(--green-mid)">+₦121,600 interest (+24.32%)</div>
+        <div class="proj-bars">
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Invested</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="80" style="background:var(--text-subtle)"></div></div>
+            <div class="proj-bar-val">₦500K</div>
+          </div>
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Interest</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="20" style="background:var(--green-mid)"></div></div>
+            <div class="proj-bar-val">+₦122K</div>
+          </div>
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Total</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="100" style="background:var(--green)"></div></div>
+            <div class="proj-bar-val">₦622K</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" style="border-color:var(--gold)">
+        <div class="proj-scenario" style="color:var(--gold)">Typical Diaspora-Accessible Fund</div>
+        <div class="proj-fund">Stanbic / ARM / FBN tier (~19.5%)</div>
+        <div class="proj-period">Indicative current yield on mainstream MMFs</div>
+        <div class="proj-invested">If you invested: <span>₦500,000</span></div>
+        <div class="proj-return" style="color:var(--gold-light)">₦597,500</div>
+        <div class="proj-gain" style="color:var(--gold)">+₦97,500 interest (+19.5%)</div>
+        <div class="proj-bars">
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Invested</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="84" style="background:var(--text-subtle)"></div></div>
+            <div class="proj-bar-val">₦500K</div>
+          </div>
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Interest</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="16" style="background:var(--gold)"></div></div>
+            <div class="proj-bar-val">+₦98K</div>
+          </div>
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Total</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="100" style="background:var(--gold)"></div></div>
+            <div class="proj-bar-val">₦598K</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-scenario" style="color:var(--blue)">Industry Average Scenario</div>
+        <div class="proj-fund">Sector average yield (16.67%)</div>
+        <div class="proj-period">Average across all Nigerian MMFs (2025)</div>
+        <div class="proj-invested">If you invested: <span>₦500,000</span></div>
+        <div class="proj-return" style="color:#5BAAFF">₦583,350</div>
+        <div class="proj-gain" style="color:var(--blue)">+₦83,350 interest (+16.67%)</div>
+        <div class="proj-bars">
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Invested</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="86" style="background:var(--text-subtle)"></div></div>
+            <div class="proj-bar-val">₦500K</div>
+          </div>
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Interest</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="14" style="background:var(--blue)"></div></div>
+            <div class="proj-bar-val">+₦83K</div>
+          </div>
+          <div class="proj-bar-row">
+            <div class="proj-bar-label">Total</div>
+            <div class="proj-bar-track"><div class="proj-bar-fill" data-width="100" style="background:var(--blue)"></div></div>
+            <div class="proj-bar-val">₦583K</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 8: RISK NOTICE
+  ═══════════════════════════════════════ -->
+  <section class="risk-notice section">
+    <div class="section-label">Risk Awareness</div>
+    <h2 class="section-title">Key Risks to Understand Before Investing</h2>
+    <p class="section-sub">The same factors that produce high returns can produce losses. Know these before committing capital.</p>
+
+    <div class="risk-grid">
+      <div class="risk-point">
+        <div class="risk-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E05252" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div><strong style="color:var(--white); display:block; margin-bottom:3px;">FX Risk (the big one)</strong>A ~20% Naira yield can be wiped out by Naira/GBP depreciation. If the Naira falls 20% against sterling in the same year, a 20% Naira yield is roughly break-even in GBP terms. This is the single most important risk for diaspora investors.</div>
+      </div>
+      <div class="risk-point">
+        <div class="risk-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E05252" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div><strong style="color:var(--white); display:block; margin-bottom:3px;">Inflation / Real-Return Risk</strong>Nigerian inflation has run above 20%. A 19% MMF yield can mean a slightly negative <em>real</em> return — your money grows in naira but may buy less. MMFs preserve capital, they don't build wealth long-term.</div>
+      </div>
+      <div class="risk-point">
+        <div class="risk-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E05252" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div><strong style="color:var(--white); display:block; margin-bottom:3px;">Interest Rate Risk · Not a Bank Deposit</strong>Yields move with the CBN's policy rate (MPR 26.5%). If the CBN cuts rates, MMF yields fall too — today's ~20% is not locked in. And MMF units are <em>not</em> guaranteed bank deposits: the yield is indicative, not promised.</div>
+      </div>
+      <div class="risk-point">
+        <div class="risk-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E05252" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div><strong style="color:var(--white); display:block; margin-bottom:3px;">No UK Regulatory Protection</strong>FSCS and FCA do not cover Nigerian mutual funds. Your protection comes from SEC Nigeria under ISA 2025. Only invest in SEC-licensed operators (verify at sec.gov.ng).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 9: RESOURCES TO LEARN MORE
+  ═══════════════════════════════════════ -->
+  <section class="protection section">
+    <div class="section-label">Keep Learning</div>
+    <h2 class="section-title">Resources to Learn More</h2>
+    <p class="section-sub">Track Nigerian markets, verify operators and deepen your knowledge before you invest. Start with these trusted, free resources.</p>
+
+    <div class="prot-grid">
+
+      <div class="prot-card" style="border-color:var(--gold); background:var(--gold-soft);">
+        <div class="prot-name" style="color:var(--gold-light);">NigerianStocks.com <span style="color:var(--text-muted); font-weight:600; font-size:12px;">· @NGNStx on X</span></div>
+        <div class="prot-desc">Real-time NGX share prices, market data and daily commentary on Nigerian markets — useful context on rates and the wider economy that drives MMF yields. Active community on X (Twitter) under <strong>@NGNStx</strong>.</div>
+        <a href="https://nigerianstocks.com/" target="_blank" rel="noopener" class="prot-law" style="color:var(--gold-light); text-decoration:none; display:inline-block;">nigerianstocks.com ↗</a>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-name">CBN</div>
+        <div class="prot-desc">The Central Bank of Nigeria. Watch the Monetary Policy Rate (MPR) and Treasury bill auction results here — these set the ceiling on what every money market fund can yield.</div>
+        <a href="https://www.cbn.gov.ng" target="_blank" rel="noopener" class="prot-law" style="color:var(--green-light); text-decoration:none; display:inline-block;">cbn.gov.ng ↗</a>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-name">SEC Nigeria</div>
+        <div class="prot-desc">The market regulator. Verify that any fund manager, trustee or platform is licensed before you commit a single naira — and read the rules protecting you under ISA 2025.</div>
+        <a href="https://sec.gov.ng" target="_blank" rel="noopener" class="prot-law" style="color:var(--green-light); text-decoration:none; display:inline-block;">sec.gov.ng ↗</a>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-name">Nairametrics</div>
+        <div class="prot-desc">Nigeria's leading financial news and analysis outlet. Strong coverage of mutual fund performance, market trends and personal finance for both local and diaspora investors.</div>
+        <a href="https://nairametrics.com" target="_blank" rel="noopener" class="prot-law" style="color:var(--green-light); text-decoration:none; display:inline-block;">nairametrics.com ↗</a>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-name">NairaCompare</div>
+        <div class="prot-desc">Independent comparison platform for Nigerian financial products, including a fund performance database that lets you screen and compare mutual funds side by side.</div>
+        <a href="https://nairacompare.ng" target="_blank" rel="noopener" class="prot-law" style="color:var(--green-light); text-decoration:none; display:inline-block;">nairacompare.ng ↗</a>
+      </div>
+
+      <div class="prot-card">
+        <div class="prot-name">BusinessDay NG</div>
+        <div class="prot-desc">Respected business daily that publishes regular mutual fund rankings and money market yield league tables — a primary source for the figures shown in this guide.</div>
+        <a href="https://businessday.ng" target="_blank" rel="noopener" class="prot-law" style="color:var(--green-light); text-decoration:none; display:inline-block;">businessday.ng ↗</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SOURCES
+  ═══════════════════════════════════════ -->
+  <section class="sources section" style="padding:28px 64px; background:var(--surface); border-top:1px solid var(--border);">
+    <div class="src-label">Data Sources</div>
+    <div class="src-grid">
+      <a href="https://nairametrics.com" target="_blank" rel="noopener" class="src-link"><span class="src-dot"></span>Nairametrics — 2026 Money Market Fund List</a>
+      <a href="https://nairacompare.ng" target="_blank" rel="noopener" class="src-link"><span class="src-dot"></span>NairaCompare — Fund Performance Database</a>
+      <a href="https://sec.gov.ng" target="_blank" rel="noopener" class="src-link"><span class="src-dot"></span>SEC Nigeria — 2025 MMF Yield Ranking / ISA 2025</a>
+      <a href="https://nairametrics.com/category/nairalytics/" target="_blank" rel="noopener" class="src-link"><span class="src-dot"></span>Nairalytics — Top 10 MMFs by Yield (2025)</a>
+      <a href="https://www.cbn.gov.ng" target="_blank" rel="noopener" class="src-link"><span class="src-dot"></span>CBN — Monetary Policy Rate &amp; T-bill Auctions</a>
+      <a href="https://businessday.ng" target="_blank" rel="noopener" class="src-link"><span class="src-dot"></span>BusinessDay NG — MMF Yield League Tables</a>
+      <a href="https://nibss-plc.com.ng/nrbvn/" target="_blank" rel="noopener" class="src-link"><span class="src-dot"></span>NIBSS — Non-Resident BVN (NRBVN)</a>
+      <a href="https://www.adeolaoyinlade.com/en/investment-and-securities-act-2024-the-major-highlights-of-the-nigerias-new-investment-law/" target="_blank" rel="noopener" class="src-link"><span class="src-dot"></span>Adeola Oyinlade — ISA 2025 Analysis</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer section">
+    <div class="footer-left">
+      <div class="footer-series">Diaspora Investor Series</div>
+      <div class="footer-sub">Part 1: Investment Overview · Part 2: Nigerian Equity Funds · <strong>Part 3: Nigerian Money Market Funds</strong></div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-disc">This infographic is for educational purposes only and does not constitute financial advice. Always consult a regulated financial adviser (FCA-authorised for UK residents) before making investment decisions. Past performance is not a guarantee of future returns.</div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Entrance stagger
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.section').forEach(s => obs.observe(s));
+
+  // Counter-up
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, target = +el.dataset.count, t0 = performance.now();
+      const tick = t => {
+        const p = Math.min((t - t0)/1300, 1), ease = 1 - Math.pow(1-p, 3);
+        el.textContent = Math.floor(target * ease);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      setTimeout(() => requestAnimationFrame(tick), 400);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.count').forEach(c => countObs.observe(c));
+
+  // Performance bars — animate when visible
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.perf-bar[data-width], .proj-bar-fill[data-width]').forEach(bar => {
+        const w = bar.dataset.width;
+        setTimeout(() => { bar.style.width = w + '%'; }, 200);
+      });
+      barObs.unobserve(e.target);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.fund-card, .proj-card').forEach(c => barObs.observe(c));
+
+  // Fund filter chips
+  const fchips = document.querySelectorAll('[data-ffilter]');
+  const fCards = document.querySelectorAll('.fund-card');
+  fchips.forEach(chip => chip.addEventListener('click', () => {
+    fchips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.ffilter;
+    fCards.forEach(card => {
+      const tags = card.dataset.tags || '';
+      card.style.display = (f === 'all' || tags.includes(f)) ? '' : 'none';
+    });
+  }));
+
+  // Reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.section').forEach(s => s.classList.add('visible'));
+    document.querySelectorAll('.perf-bar[data-width], .proj-bar-fill[data-width]').forEach(b => { b.style.width = b.dataset.width + '%'; });
+  }
+</script>
+</body>
+</html>
